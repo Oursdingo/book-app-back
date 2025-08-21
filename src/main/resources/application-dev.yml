@@ -1,0 +1,52 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/book_social_network
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    #hikari:
+     # maximum-pool-size: 10
+      #minimum-idle: 5
+      #idle-timeout: 30000
+      #connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show_sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        #use_sql_comments: true
+    database: postgresql
+    #database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+
+  mail:
+    host: localhost
+    port: 1025
+    username: sharif
+    password: sharif
+    properties:
+      mail:
+        smtp:
+          trust: "*"
+          auth: true
+          starttls:
+            enable: true
+            #required: true
+          connectiontimeout: 5000
+          timeout: 3000
+          write-timeout: 5000
+
+application:
+  name: book-social-network
+  version: 1.0.0
+  description: Book Social Network Application
+  base-url: http://localhost:8080/api/v1
+  security:
+    jwt:
+      secret-key: DIbkKiyxH7kpZ5tVX1YMZZnvFN0A5jKfOv2Zxm2W4RdKT3jJwDFZDVriRwEClJV6
+      expiration: 8640000 # in seconds
+      header: Authorization
+      prefix: Bearer
