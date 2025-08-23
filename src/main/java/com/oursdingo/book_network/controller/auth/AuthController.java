@@ -1,5 +1,7 @@
 package com.oursdingo.book_network.controller.auth;
 
+import com.oursdingo.book_network.dto.AuthenticationRequest;
+import com.oursdingo.book_network.dto.AuthenticationResponse;
 import com.oursdingo.book_network.dto.RegistrationRequest;
 import com.oursdingo.book_network.service.AuthService;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -23,6 +25,16 @@ public class AuthController {
         // Registration logic goes here
         authService.register(request);
         return ResponseEntity.accepted().build();
+    }
+    @PostMapping("/authenticate")
+    @ResponseStatus(HttpStatus.OK)
+    public ResponseEntity<AuthenticationResponse> authenticate(@RequestBody @Valid AuthenticationRequest request) {
+
+        return ResponseEntity.ok(authService.authenticate(request));
+    }
+    @GetMapping("/activate-account")
+    public void confirm(@RequestParam("token") String token) {
+        authService.activateAccount(token);
     }
 
 }
