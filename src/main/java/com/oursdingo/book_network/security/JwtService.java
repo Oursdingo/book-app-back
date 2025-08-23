@@ -21,16 +21,16 @@ import java.util.function.Function;
 @Service
 @NoArgsConstructor
 public class JwtService {
-    @Value("${application.jwt.secret-key}")
+    @Value("${application.security.jwt.expiration}")
     private Long jwtExpiration ;
-    @Value("${application.jwt.secret-key}")
+    @Value("${application.security.jwt.secret-key}")
     private String secretKey;
 
     public String generateToken(UserDetails userDetails) {
         // Implementation for generating JWT token
         return generateToken(new HashMap<>(), userDetails);
     }
-     private String generateToken(Map<String, Object> claims, UserDetails userDetails) {
+     public String generateToken(Map<String, Object> claims, UserDetails userDetails) {
         // Implementation for generating JWT token with claims
         return buildToken(claims,userDetails,jwtExpiration); // Placeholder for actual token generation logic
           }

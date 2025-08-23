@@ -2,8 +2,10 @@ package com.oursdingo.book_network.model.user;
 
 import com.oursdingo.book_network.model.role.Role;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
@@ -22,6 +24,8 @@ import java.util.stream.Collectors;
 @Data
 @Builder
 @Entity
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "_users")
 @EntityListeners(AuditingEntityListener.class)
 public class User implements UserDetails, Principal {
@@ -90,7 +94,7 @@ public class User implements UserDetails, Principal {
 
         return enabled;
     }
-    private String fullName() {
+    public String fullName() {
         return firstName + " " + lastName;
     }
 }

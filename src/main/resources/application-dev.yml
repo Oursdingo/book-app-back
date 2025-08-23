@@ -50,3 +50,6 @@ application:
       expiration: 8640000 # in seconds
       header: Authorization
       prefix: Bearer
+  mailing:
+    frontend:
+      activation-url: http://localhost:4200/activate-account
